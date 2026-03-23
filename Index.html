@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client-Side Blog Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <h1>Blogify - Create, Edit & Publish</h1>
+      <p>LocalStorage-backed blog platform (database optional).</p>
+    </header>
+
+    <section class="controls-panel">
+      <button id="tab-all" class="tab-btn active" data-filter="all">All</button>
+      <button id="tab-published" class="tab-btn" data-filter="published">Published</button>
+      <button id="tab-drafts" class="tab-btn" data-filter="draft">Drafts</button>
+      <input id="searchInput" type="search" placeholder="Search posts" aria-label="Search posts" />
+    </section>
+
+    <section class="editor-card">
+      <h2 id="formTitle">Create New Post</h2>
+      <div class="form-field">
+        <label for="title">Title</label>
+        <input id="title" type="text" placeholder="Post title" maxlength="120" />
+      </div>
+
+      <div class="form-field">
+        <label for="content">Content</label>
+        <textarea id="content" rows="8" placeholder="Write your post content here..."></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field-small">
+          <label for="tags">Tags (comma separated)</label>
+          <input id="tags" type="text" placeholder="e.g. JavaScript, CSS" />
+        </div>
+
+        <div class="form-field-small">
+          <label for="status">Status</label>
+          <select id="status">
+            <option value="draft" selected>Draft</option>
+            <option value="published">Published</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button id="saveBtn" class="btn primary">Save</button>
+        <button id="clearBtn" class="btn outline">Clear</button>
+        <span id="autosaveText" class="hint">Autosaves every 8s after typing</span>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div><strong id="totalCount">0</strong> total posts</div>
+      <div><strong id="publishedCount">0</strong> published</div>
+      <div><strong id="draftCount">0</strong> drafts</div>
+    </section>
+
+    <section id="postsContainer" class="posts-grid" aria-live="polite"></section>
+  </div>
+
+  <template id="postCardTemplate">
+    <article class="post-card">
+      <header>
+        <h3 class="post-title"></h3>
+        <span class="post-status"></span>
+      </header>
+      <div class="post-meta">
+        <small class="post-date"></small>
+        <small class="post-tags"></small>
+      </div>
+      <p class="post-excerpt"></p>
+      <div class="post-actions">
+        <button class="btn btn-small edit-btn">Edit</button>
+        <button class="btn btn-small publish-btn">Publish</button>
+        <button class="btn btn-small danger delete-btn">Delete</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
